@@ -1,0 +1,7 @@
+Package {
+    name: "binary_trees"
+    entry: "obrb.binary_trees.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

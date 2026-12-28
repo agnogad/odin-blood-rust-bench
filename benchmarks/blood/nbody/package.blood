@@ -1,0 +1,7 @@
+Package {
+    name: "nbody"
+    entry: "obrb.nbody.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

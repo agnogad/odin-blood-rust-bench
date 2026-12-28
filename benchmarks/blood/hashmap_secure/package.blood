@@ -1,0 +1,7 @@
+Package {
+    name: "hashmap_secure"
+    entry: "obrb.hashmap_secure.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

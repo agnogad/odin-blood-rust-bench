@@ -1,0 +1,59 @@
+namespace obrb.par_mandelbrot
+
+fn compute_rows(mut chunk: [u8], size: u64, y_start: u64, max_iter: u64) {
+    let inv_size = 1.0 / size.to_f64()
+    let rows = chunk.len() / size
+    for dy in 0u64..rows {
+        let y = y_start + dy
+        let ci = -1.5 + 3.0 * y.to_f64() * inv_size
+        let row_offset = dy * size
+        for x in 0u64..size {
+            let cr = -2.0 + 3.0 * x.to_f64() * inv_size
+            let zr: f64 = 0.0
+            let zi: f64 = 0.0
+            let iter = 0u64
+            while iter < max_iter {
+                let zr2 = zr * zr
+                let zi2 = zi * zi
+                if zr2 + zi2 > 4.0f64 {
+                    break
+                }
+                zi = 2.0 * zr * zi + ci
+                zr = zr2 - zi2 + cr
+                iter = iter + 1u64
+            }
+            chunk[row_offset + x] = (iter & 255u64).to_u8()
+        }
+    }
+}
+
+fn run_par(mut pixels: [u8], size: u64, threads: u64, max_iter: u64) needs { std.tasks.Tasks } {
+    if threads <= 1u64 {
+        compute_rows(mut pixels, size, 0u64, max_iter)
+    } else {
+        let rows_per_chunk = 16u64
+        let chunk_len = rows_per_chunk * size
+        std.tasks.par_for_chunks_mut(mut pixels, chunk_len) { chunk_idx, mut chunk =>
+            compute_rows(mut chunk, size, chunk_idx * rows_per_chunk, max_iter)
+        }
+    }
+}
+
+pub fn main() {
+    provide { std.sys.Host, std.tasks.PoolTasks } {
+        let size = obrb.common.arg_u64(0u64, 3000u64)
+        let threads = obrb.common.arg_u64(1u64, 12u64)
+        let max_iter = 256u64
+
+        let start = std.perf.now_ns()
+        let pixels = std.Vec.zeroed_u8(size * size)
+        run_par(mut pixels.slice_mut(0u64, size * size), size, threads, max_iter)
+
+        let sum = 0u64
+        for i in 0u64..(size * size) {
+            sum = sum.wrapping_add(pixels[i].to_u64())
+        }
+        let elapsed = std.perf.now_ns() - start
+        obrb.common.println_out("BENCH=par_mandelbrot LANG=blood CHECKSUM=${sum} INTERNAL_NS=${elapsed}")
+    }
+}

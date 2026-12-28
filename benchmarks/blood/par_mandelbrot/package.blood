@@ -1,0 +1,7 @@
+Package {
+    name: "par_mandelbrot"
+    entry: "obrb.par_mandelbrot.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="860" height="440" fill="#ffffff" rx="8"/>
+<rect x="0.5" y="0.5" width="859" height="439" fill="none" stroke="#e5e7eb" rx="8"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#111827">Parallel Mandelbrot Scaling (Speedup vs 1 Thread)</text>
+<text x="28" y="54" font-size="12" fill="#6b7280">4000x4000 Mandelbrot grid, max_iter=256 — hybrid Intel i5-13420H (4P+4E cores / 12 threads)</text>
+<line x1="64" y1="386.0" x2="650" y2="386.0" stroke="#e5e7eb"/>
+<text x="54" y="390.0" font-size="11" fill="#6b7280" text-anchor="end">0x</text>
+<line x1="64" y1="326.4" x2="650" y2="326.4" stroke="#e5e7eb"/>
+<text x="54" y="330.4" font-size="11" fill="#6b7280" text-anchor="end">2x</text>
+<line x1="64" y1="266.8" x2="650" y2="266.8" stroke="#e5e7eb"/>
+<text x="54" y="270.8" font-size="11" fill="#6b7280" text-anchor="end">4x</text>
+<line x1="64" y1="207.2" x2="650" y2="207.2" stroke="#e5e7eb"/>
+<text x="54" y="211.2" font-size="11" fill="#6b7280" text-anchor="end">6x</text>
+<line x1="64" y1="147.6" x2="650" y2="147.6" stroke="#e5e7eb"/>
+<text x="54" y="151.6" font-size="11" fill="#6b7280" text-anchor="end">8x</text>
+<line x1="64" y1="88.0" x2="650" y2="88.0" stroke="#e5e7eb"/>
+<text x="54" y="92.0" font-size="11" fill="#6b7280" text-anchor="end">10x</text>
+<line x1="64.0" y1="82" x2="64.0" y2="386" stroke="#f3f4f6"/>
+<text x="64.0" y="406" font-size="11" fill="#4b5563" text-anchor="middle">1T</text>
+<line x1="223.8" y1="82" x2="223.8" y2="386" stroke="#f3f4f6"/>
+<text x="223.8" y="406" font-size="11" fill="#4b5563" text-anchor="middle">4T</text>
+<line x1="436.9" y1="82" x2="436.9" y2="386" stroke="#f3f4f6"/>
+<text x="436.9" y="406" font-size="11" fill="#4b5563" text-anchor="middle">8T</text>
+<line x1="650.0" y1="82" x2="650.0" y2="386" stroke="#f3f4f6"/>
+<text x="650.0" y="406" font-size="11" fill="#4b5563" text-anchor="middle">12T</text>
+<text x="357.0" y="426" font-size="11.5" fill="#374151" text-anchor="middle">Threads / BLOOD_THREADS</text>
+<line x1="64.0" y1="356.2" x2="554.1" y2="82.0" stroke="#9ca3af" stroke-dasharray="5,5" stroke-width="1.5"/>
+<text x="546.1" y="76.0" font-size="10.5" fill="#6b7280" text-anchor="end">Ideal linear</text>
+<path d="M64.0,356.2 L223.8,275.8 L436.9,197.5 L650.0,127.4" fill="none" stroke="#B84700" stroke-width="2.5"/>
+<circle cx="64.0" cy="356.2" r="3.8" fill="#B84700"/>
+<circle cx="223.8" cy="275.8" r="3.8" fill="#B84700"/>
+<circle cx="436.9" cy="197.5" r="3.8" fill="#B84700"/>
+<circle cx="650.0" cy="127.4" r="3.8" fill="#B84700"/>
+<line x1="668" y1="92" x2="688" y2="92" stroke="#B84700" stroke-width="2.8"/>
+<text x="694" y="96" font-size="11.5" fill="#111827">Rust (native) (8.7x)</text>
+<path d="M64.0,356.2 L223.8,280.0 L436.9,203.2 L650.0,135.0" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="64.0" cy="356.2" r="3.8" fill="#D55E00"/>
+<circle cx="223.8" cy="280.0" r="3.8" fill="#D55E00"/>
+<circle cx="436.9" cy="203.2" r="3.8" fill="#D55E00"/>
+<circle cx="650.0" cy="135.0" r="3.8" fill="#D55E00"/>
+<line x1="668" y1="116" x2="688" y2="116" stroke="#D55E00" stroke-width="2.8"/>
+<text x="694" y="120" font-size="11.5" fill="#111827">Rust (checked, native) (8.4x)</text>
+<path d="M64.0,356.2 L223.8,277.7 L436.9,202.4 L650.0,123.7" fill="none" stroke="#9B2C6F" stroke-width="2.5"/>
+<circle cx="64.0" cy="356.2" r="3.8" fill="#9B2C6F"/>
+<circle cx="223.8" cy="277.7" r="3.8" fill="#9B2C6F"/>
+<circle cx="436.9" cy="202.4" r="3.8" fill="#9B2C6F"/>
+<circle cx="650.0" cy="123.7" r="3.8" fill="#9B2C6F"/>
+<line x1="668" y1="140" x2="688" y2="140" stroke="#9B2C6F" stroke-width="2.8"/>
+<text x="694" y="144" font-size="11.5" fill="#111827">Blood (opt3 + thin LTO) (8.8x)</text>
+<path d="M64.0,356.2 L223.8,276.2 L436.9,200.3 L650.0,131.4" fill="none" stroke="#CC79A7" stroke-width="2.5"/>
+<circle cx="64.0" cy="356.2" r="3.8" fill="#CC79A7"/>
+<circle cx="223.8" cy="276.2" r="3.8" fill="#CC79A7"/>
+<circle cx="436.9" cy="200.3" r="3.8" fill="#CC79A7"/>
+<circle cx="650.0" cy="131.4" r="3.8" fill="#CC79A7"/>
+<line x1="668" y1="164" x2="688" y2="164" stroke="#CC79A7" stroke-width="2.8"/>
+<text x="694" y="168" font-size="11.5" fill="#111827">Blood (default) (8.5x)</text>
+<path d="M64.0,356.2 L223.8,278.3 L436.9,202.5 L650.0,134.7" fill="none" stroke="#0072B2" stroke-width="2.5"/>
+<circle cx="64.0" cy="356.2" r="3.8" fill="#0072B2"/>
+<circle cx="223.8" cy="278.3" r="3.8" fill="#0072B2"/>
+<circle cx="436.9" cy="202.5" r="3.8" fill="#0072B2"/>
+<circle cx="650.0" cy="134.7" r="3.8" fill="#0072B2"/>
+<line x1="668" y1="188" x2="688" y2="188" stroke="#0072B2" stroke-width="2.8"/>
+<text x="694" y="192" font-size="11.5" fill="#111827">Odin (native) (8.4x)</text>
+<path d="M64.0,356.2 L223.8,276.5 L436.9,197.7 L650.0,137.6" fill="none" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="64.0" cy="356.2" r="3.8" fill="#009E73"/>
+<circle cx="223.8" cy="276.5" r="3.8" fill="#009E73"/>
+<circle cx="436.9" cy="197.7" r="3.8" fill="#009E73"/>
+<circle cx="650.0" cy="137.6" r="3.8" fill="#009E73"/>
+<line x1="668" y1="212" x2="688" y2="212" stroke="#009E73" stroke-width="2.8"/>
+<text x="694" y="216" font-size="11.5" fill="#111827">Odin (native, no-bounds) (8.3x)</text>
+<text x="28" y="430" font-size="10.5" fill="#6b7280">Note: i5-13420H mixes 4 P-cores (8 HT) and 4 E-cores; 12T ideal speedup is sub-12x.</text>
+</svg>

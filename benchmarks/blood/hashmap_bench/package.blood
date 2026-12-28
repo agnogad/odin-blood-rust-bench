@@ -1,0 +1,7 @@
+Package {
+    name: "hashmap_bench"
+    entry: "obrb.hashmap_bench.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

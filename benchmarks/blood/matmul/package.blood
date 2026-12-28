@@ -1,0 +1,7 @@
+Package {
+    name: "matmul"
+    entry: "obrb.matmul.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

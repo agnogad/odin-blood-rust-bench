@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="799" viewBox="0 0 920 799" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="920" height="799" fill="#ffffff" rx="8"/>
+<rect x="0.5" y="0.5" width="919" height="798" fill="none" stroke="#e5e7eb" rx="8"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#111827">True Cold Release Compile Time per Benchmark (lower is faster)</text>
+<text x="28" y="54" font-size="12" fill="#6b7280">Fresh workspace cold build (RUSTC_WRAPPER=&#x27;&#x27; rustc, BLOOD_OBJ_CACHE=0 blood, odin -file -o:speed)</text>
+<rect x="28" y="64" width="12" height="12" rx="2" fill="#D55E00"/>
+<text x="45" y="74" font-size="11.5" fill="#374151">rust</text>
+<rect x="82" y="64" width="12" height="12" rx="2" fill="#9B2C6F"/>
+<text x="99" y="74" font-size="11.5" fill="#374151">blood</text>
+<rect x="142" y="64" width="12" height="12" rx="2" fill="#0072B2"/>
+<text x="159" y="74" font-size="11.5" fill="#374151">odin</text>
+<line x1="148.0" y1="88" x2="148.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="148.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">0</text>
+<line x1="284.0" y1="88" x2="284.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="284.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">649</text>
+<line x1="420.0" y1="88" x2="420.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="420.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">1298</text>
+<line x1="556.0" y1="88" x2="556.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="556.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">1946</text>
+<line x1="692.0" y1="88" x2="692.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="692.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">2595</text>
+<line x1="828.0" y1="88" x2="828.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="828.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">3244</text>
+<text x="488.0" y="763" font-size="11" fill="#4b5563" text-anchor="middle">ms</text>
+<text x="136" y="122.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">nbody</text>
+<rect x="148" y="92" width="43.2" height="15" rx="3" fill="#D55E00"/>
+<text x="197.2" y="104" font-size="10.5" fill="#374151">206.2 ms</text>
+<rect x="148" y="111" width="160.4" height="15" rx="3" fill="#9B2C6F"/>
+<text x="314.4" y="123" font-size="10.5" fill="#374151">765.4 ms</text>
+<rect x="148" y="130" width="595.1" height="15" rx="3" fill="#0072B2"/>
+<text x="749.1" y="142" font-size="10.5" fill="#374151">2839 ms</text>
+<text x="136" y="195.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">sieve</text>
+<rect x="148" y="165" width="33.1" height="15" rx="3" fill="#D55E00"/>
+<text x="187.1" y="177" font-size="10.5" fill="#374151">157.9 ms</text>
+<rect x="148" y="184" width="151.3" height="15" rx="3" fill="#9B2C6F"/>
+<text x="305.3" y="196" font-size="10.5" fill="#374151">721.7 ms</text>
+<rect x="148" y="203" width="585.4" height="15" rx="3" fill="#0072B2"/>
+<text x="739.4" y="215" font-size="10.5" fill="#374151">2793 ms</text>
+<text x="136" y="268.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">matmul</text>
+<rect x="148" y="238" width="39.5" height="15" rx="3" fill="#D55E00"/>
+<text x="193.5" y="250" font-size="10.5" fill="#374151">188.3 ms</text>
+<rect x="148" y="257" width="183.4" height="15" rx="3" fill="#9B2C6F"/>
+<text x="337.4" y="269" font-size="10.5" fill="#374151">875.0 ms</text>
+<rect x="148" y="276" width="589.4" height="15" rx="3" fill="#0072B2"/>
+<text x="743.4" y="288" font-size="10.5" fill="#374151">2812 ms</text>
+<text x="136" y="341.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">radix_sort</text>
+<rect x="148" y="311" width="38.9" height="15" rx="3" fill="#D55E00"/>
+<text x="192.9" y="323" font-size="10.5" fill="#374151">185.5 ms</text>
+<rect x="148" y="330" width="259.4" height="15" rx="3" fill="#9B2C6F"/>
+<text x="413.4" y="342" font-size="10.5" fill="#374151">1238 ms</text>
+<rect x="148" y="349" width="587.5" height="15" rx="3" fill="#0072B2"/>
+<text x="741.5" y="361" font-size="10.5" fill="#374151">2803 ms</text>
+<text x="136" y="414.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">binary_trees</text>
+<rect x="148" y="384" width="36.2" height="15" rx="3" fill="#D55E00"/>
+<text x="190.2" y="396" font-size="10.5" fill="#374151">172.9 ms</text>
+<rect x="148" y="403" width="201.1" height="15" rx="3" fill="#9B2C6F"/>
+<text x="355.1" y="415" font-size="10.5" fill="#374151">959.6 ms</text>
+<rect x="148" y="422" width="578.2" height="15" rx="3" fill="#0072B2"/>
+<text x="732.2" y="434" font-size="10.5" fill="#374151">2759 ms</text>
+<text x="136" y="487.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_bench</text>
+<rect x="148" y="457" width="58.0" height="15" rx="3" fill="#D55E00"/>
+<text x="212.0" y="469" font-size="10.5" fill="#374151">276.5 ms</text>
+<rect x="148" y="476" width="387.7" height="15" rx="3" fill="#9B2C6F"/>
+<text x="541.7" y="488" font-size="10.5" fill="#374151">1850 ms</text>
+<rect x="148" y="495" width="613.1" height="15" rx="3" fill="#0072B2"/>
+<text x="767.1" y="507" font-size="10.5" fill="#374151">2925 ms</text>
+<text x="136" y="560.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_secure</text>
+<rect x="148" y="530" width="74.6" height="15" rx="3" fill="#D55E00"/>
+<text x="228.6" y="542" font-size="10.5" fill="#374151">356.0 ms</text>
+<rect x="148" y="549" width="226.9" height="15" rx="3" fill="#9B2C6F"/>
+<text x="380.9" y="561" font-size="10.5" fill="#374151">1082 ms</text>
+<text x="154" y="580" font-size="10" fill="#9ca3af">N/A</text>
+<text x="136" y="633.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">csv_scan</text>
+<rect x="148" y="603" width="38.3" height="15" rx="3" fill="#D55E00"/>
+<text x="192.3" y="615" font-size="10.5" fill="#374151">182.6 ms</text>
+<rect x="148" y="622" width="387.3" height="15" rx="3" fill="#9B2C6F"/>
+<text x="541.3" y="634" font-size="10.5" fill="#374151">1848 ms</text>
+<rect x="148" y="641" width="602.7" height="15" rx="3" fill="#0072B2"/>
+<text x="756.7" y="653" font-size="10.5" fill="#374151">2875 ms</text>
+<text x="136" y="706.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">par_mandelbrot</text>
+<rect x="148" y="676" width="74.6" height="15" rx="3" fill="#D55E00"/>
+<text x="228.6" y="688" font-size="10.5" fill="#374151">355.8 ms</text>
+<rect x="148" y="695" width="680.0" height="15" rx="3" fill="#9B2C6F"/>
+<text x="834.0" y="707" font-size="10.5" fill="#374151">3244 ms</text>
+<rect x="148" y="714" width="598.6" height="15" rx="3" fill="#0072B2"/>
+<text x="752.6" y="726" font-size="10.5" fill="#374151">2856 ms</text>
+<text x="28" y="787" font-size="10.5" fill="#6b7280">Note: Blood uses a precompiled std-store; Odin compiles used core:* packages from source on every build.</text>
+</svg>

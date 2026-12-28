@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="799" viewBox="0 0 920 799" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="920" height="799" fill="#ffffff" rx="8"/>
+<rect x="0.5" y="0.5" width="919" height="798" fill="none" stroke="#e5e7eb" rx="8"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#111827">Stripped Release Binary Size (lower is smaller)</text>
+<text x="28" y="54" font-size="12" fill="#6b7280">Default release executables after `strip`</text>
+<rect x="28" y="64" width="12" height="12" rx="2" fill="#D55E00"/>
+<text x="45" y="74" font-size="11.5" fill="#374151">rust</text>
+<rect x="82" y="64" width="12" height="12" rx="2" fill="#9B2C6F"/>
+<text x="99" y="74" font-size="11.5" fill="#374151">blood</text>
+<rect x="142" y="64" width="12" height="12" rx="2" fill="#0072B2"/>
+<text x="159" y="74" font-size="11.5" fill="#374151">odin</text>
+<line x1="148.0" y1="88" x2="148.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="148.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">0</text>
+<line x1="284.0" y1="88" x2="284.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="284.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">86</text>
+<line x1="420.0" y1="88" x2="420.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="420.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">172</text>
+<line x1="556.0" y1="88" x2="556.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="556.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">258</text>
+<line x1="692.0" y1="88" x2="692.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="692.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">344</text>
+<line x1="828.0" y1="88" x2="828.0" y2="729" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="828.0" y="745" font-size="10.5" fill="#6b7280" text-anchor="middle">430</text>
+<text x="488.0" y="763" font-size="11" fill="#4b5563" text-anchor="middle">KiB</text>
+<text x="136" y="122.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">nbody</text>
+<rect x="148" y="92" width="600.2" height="15" rx="3" fill="#D55E00"/>
+<text x="754.2" y="104" font-size="10.5" fill="#374151">379.8 KiB</text>
+<rect x="148" y="111" width="325.9" height="15" rx="3" fill="#9B2C6F"/>
+<text x="479.9" y="123" font-size="10.5" fill="#374151">206.2 KiB</text>
+<rect x="148" y="130" width="414.2" height="15" rx="3" fill="#0072B2"/>
+<text x="568.2" y="142" font-size="10.5" fill="#374151">262.1 KiB</text>
+<text x="136" y="195.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">sieve</text>
+<rect x="148" y="165" width="554.4" height="15" rx="3" fill="#D55E00"/>
+<text x="708.4" y="177" font-size="10.5" fill="#374151">350.8 KiB</text>
+<rect x="148" y="184" width="306.9" height="15" rx="3" fill="#9B2C6F"/>
+<text x="460.9" y="196" font-size="10.5" fill="#374151">194.2 KiB</text>
+<rect x="148" y="203" width="414.2" height="15" rx="3" fill="#0072B2"/>
+<text x="568.2" y="215" font-size="10.5" fill="#374151">262.1 KiB</text>
+<text x="136" y="268.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">matmul</text>
+<rect x="148" y="238" width="594.1" height="15" rx="3" fill="#D55E00"/>
+<text x="748.1" y="250" font-size="10.5" fill="#374151">376.0 KiB</text>
+<rect x="148" y="257" width="319.6" height="15" rx="3" fill="#9B2C6F"/>
+<text x="473.6" y="269" font-size="10.5" fill="#374151">202.2 KiB</text>
+<rect x="148" y="276" width="414.2" height="15" rx="3" fill="#0072B2"/>
+<text x="568.2" y="288" font-size="10.5" fill="#374151">262.1 KiB</text>
+<text x="136" y="341.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">radix_sort</text>
+<rect x="148" y="311" width="556.0" height="15" rx="3" fill="#D55E00"/>
+<text x="710.0" y="323" font-size="10.5" fill="#374151">351.9 KiB</text>
+<rect x="148" y="330" width="313.3" height="15" rx="3" fill="#9B2C6F"/>
+<text x="467.3" y="342" font-size="10.5" fill="#374151">198.2 KiB</text>
+<rect x="148" y="349" width="414.2" height="15" rx="3" fill="#0072B2"/>
+<text x="568.2" y="361" font-size="10.5" fill="#374151">262.1 KiB</text>
+<text x="136" y="414.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">binary_trees</text>
+<rect x="148" y="384" width="555.9" height="15" rx="3" fill="#D55E00"/>
+<text x="709.9" y="396" font-size="10.5" fill="#374151">351.8 KiB</text>
+<rect x="148" y="403" width="306.9" height="15" rx="3" fill="#9B2C6F"/>
+<text x="460.9" y="415" font-size="10.5" fill="#374151">194.2 KiB</text>
+<rect x="148" y="422" width="414.2" height="15" rx="3" fill="#0072B2"/>
+<text x="568.2" y="434" font-size="10.5" fill="#374151">262.1 KiB</text>
+<text x="136" y="487.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_bench</text>
+<rect x="148" y="457" width="559.6" height="15" rx="3" fill="#D55E00"/>
+<text x="713.6" y="469" font-size="10.5" fill="#374151">354.1 KiB</text>
+<rect x="148" y="476" width="237.4" height="15" rx="3" fill="#9B2C6F"/>
+<text x="391.4" y="488" font-size="10.5" fill="#374151">150.2 KiB</text>
+<rect x="148" y="495" width="420.5" height="15" rx="3" fill="#0072B2"/>
+<text x="574.5" y="507" font-size="10.5" fill="#374151">266.1 KiB</text>
+<text x="136" y="560.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_secure</text>
+<rect x="148" y="530" width="572.2" height="15" rx="3" fill="#D55E00"/>
+<text x="726.2" y="542" font-size="10.5" fill="#374151">362.1 KiB</text>
+<rect x="148" y="549" width="344.9" height="15" rx="3" fill="#9B2C6F"/>
+<text x="498.9" y="561" font-size="10.5" fill="#374151">218.2 KiB</text>
+<text x="154" y="580" font-size="10" fill="#9ca3af">N/A</text>
+<text x="136" y="633.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">csv_scan</text>
+<rect x="148" y="603" width="563.1" height="15" rx="3" fill="#D55E00"/>
+<text x="717.1" y="615" font-size="10.5" fill="#374151">356.4 KiB</text>
+<rect x="148" y="622" width="237.5" height="15" rx="3" fill="#9B2C6F"/>
+<text x="391.5" y="634" font-size="10.5" fill="#374151">150.3 KiB</text>
+<rect x="148" y="641" width="440.1" height="15" rx="3" fill="#0072B2"/>
+<text x="594.1" y="653" font-size="10.5" fill="#374151">278.5 KiB</text>
+<text x="136" y="706.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">par_mandelbrot</text>
+<rect x="148" y="676" width="608.4" height="15" rx="3" fill="#D55E00"/>
+<text x="762.4" y="688" font-size="10.5" fill="#374151">385.0 KiB</text>
+<rect x="148" y="695" width="680.0" height="15" rx="3" fill="#9B2C6F"/>
+<text x="834.0" y="707" font-size="10.5" fill="#374151">430.3 KiB</text>
+<rect x="148" y="714" width="434.5" height="15" rx="3" fill="#0072B2"/>
+<text x="588.5" y="726" font-size="10.5" fill="#374151">275.0 KiB</text>
+<text x="28" y="787" font-size="10.5" fill="#6b7280">Size reflects statically linked runtime/stdlib footprint (no external packages used).</text>
+</svg>

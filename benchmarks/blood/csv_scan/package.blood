@@ -1,0 +1,7 @@
+Package {
+    name: "csv_scan"
+    entry: "obrb.csv_scan.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

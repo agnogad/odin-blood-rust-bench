@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="726" viewBox="0 0 920 726" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="920" height="726" fill="#ffffff" rx="8"/>
+<rect x="0.5" y="0.5" width="919" height="725" fill="none" stroke="#e5e7eb" rx="8"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#111827">Relative Execution Time — Out-of-the-Box Default Release Flags (lower is faster)</text>
+<text x="28" y="54" font-size="12" fill="#6b7280">Shows what developers get with standard release builds before manual CPU/LTO tuning</text>
+<rect x="28" y="64" width="12" height="12" rx="2" fill="#E69F00"/>
+<text x="45" y="74" font-size="11.5" fill="#374151">Rust (default)</text>
+<rect x="147" y="64" width="12" height="12" rx="2" fill="#CC79A7"/>
+<text x="164" y="74" font-size="11.5" fill="#374151">Blood (default)</text>
+<rect x="272" y="64" width="12" height="12" rx="2" fill="#56B4E9"/>
+<text x="289" y="74" font-size="11.5" fill="#374151">Odin (default)</text>
+<line x1="148.0" y1="88" x2="148.0" y2="656" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="148.0" y="672" font-size="10.5" fill="#6b7280" text-anchor="middle">0.0</text>
+<line x1="284.0" y1="88" x2="284.0" y2="656" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="284.0" y="672" font-size="10.5" fill="#6b7280" text-anchor="middle">0.5</text>
+<line x1="420.0" y1="88" x2="420.0" y2="656" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="420.0" y="672" font-size="10.5" fill="#6b7280" text-anchor="middle">1.1</text>
+<line x1="556.0" y1="88" x2="556.0" y2="656" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="556.0" y="672" font-size="10.5" fill="#6b7280" text-anchor="middle">1.6</text>
+<line x1="692.0" y1="88" x2="692.0" y2="656" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="692.0" y="672" font-size="10.5" fill="#6b7280" text-anchor="middle">2.2</text>
+<line x1="828.0" y1="88" x2="828.0" y2="656" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="828.0" y="672" font-size="10.5" fill="#6b7280" text-anchor="middle">2.7</text>
+<text x="488.0" y="690" font-size="11" fill="#4b5563" text-anchor="middle">x</text>
+<text x="136" y="122.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">nbody</text>
+<rect x="148" y="92" width="249.0" height="15" rx="3" fill="#E69F00"/>
+<text x="403.0" y="104" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="111" width="309.6" height="15" rx="3" fill="#CC79A7"/>
+<text x="463.6" y="123" font-size="10.5" fill="#374151">1.24 x</text>
+<rect x="148" y="130" width="313.1" height="15" rx="3" fill="#56B4E9"/>
+<text x="467.1" y="142" font-size="10.5" fill="#374151">1.26 x</text>
+<text x="136" y="195.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">sieve</text>
+<rect x="148" y="165" width="266.8" height="15" rx="3" fill="#E69F00"/>
+<text x="420.8" y="177" font-size="10.5" fill="#374151">1.07 x</text>
+<rect x="148" y="184" width="249.0" height="15" rx="3" fill="#CC79A7"/>
+<text x="403.0" y="196" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="203" width="280.5" height="15" rx="3" fill="#56B4E9"/>
+<text x="434.5" y="215" font-size="10.5" fill="#374151">1.13 x</text>
+<text x="136" y="268.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">matmul</text>
+<rect x="148" y="238" width="324.5" height="15" rx="3" fill="#E69F00"/>
+<text x="478.5" y="250" font-size="10.5" fill="#374151">1.30 x</text>
+<rect x="148" y="257" width="249.0" height="15" rx="3" fill="#CC79A7"/>
+<text x="403.0" y="269" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="276" width="325.8" height="15" rx="3" fill="#56B4E9"/>
+<text x="479.8" y="288" font-size="10.5" fill="#374151">1.31 x</text>
+<text x="136" y="341.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">radix_sort</text>
+<rect x="148" y="311" width="249.0" height="15" rx="3" fill="#E69F00"/>
+<text x="403.0" y="323" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="330" width="253.5" height="15" rx="3" fill="#CC79A7"/>
+<text x="407.5" y="342" font-size="10.5" fill="#374151">1.02 x</text>
+<rect x="148" y="349" width="252.5" height="15" rx="3" fill="#56B4E9"/>
+<text x="406.5" y="361" font-size="10.5" fill="#374151">1.01 x</text>
+<text x="136" y="414.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">binary_trees</text>
+<rect x="148" y="384" width="287.1" height="15" rx="3" fill="#E69F00"/>
+<text x="441.1" y="396" font-size="10.5" fill="#374151">1.15 x</text>
+<rect x="148" y="403" width="249.0" height="15" rx="3" fill="#CC79A7"/>
+<text x="403.0" y="415" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="422" width="310.7" height="15" rx="3" fill="#56B4E9"/>
+<text x="464.7" y="434" font-size="10.5" fill="#374151">1.25 x</text>
+<text x="136" y="487.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_fast</text>
+<rect x="148" y="457" width="249.0" height="15" rx="3" fill="#E69F00"/>
+<text x="403.0" y="469" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="476" width="420.8" height="15" rx="3" fill="#CC79A7"/>
+<text x="574.8" y="488" font-size="10.5" fill="#374151">1.69 x</text>
+<rect x="148" y="495" width="680.0" height="15" rx="3" fill="#56B4E9"/>
+<text x="834.0" y="507" font-size="10.5" fill="#374151">2.73 x</text>
+<text x="136" y="560.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_sip</text>
+<rect x="148" y="530" width="249.0" height="15" rx="3" fill="#E69F00"/>
+<text x="403.0" y="542" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="549" width="310.3" height="15" rx="3" fill="#CC79A7"/>
+<text x="464.3" y="561" font-size="10.5" fill="#374151">1.25 x</text>
+<text x="154" y="580" font-size="10" fill="#9ca3af">N/A</text>
+<text x="136" y="633.5" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">csv_scan</text>
+<rect x="148" y="603" width="249.0" height="15" rx="3" fill="#E69F00"/>
+<text x="403.0" y="615" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="622" width="278.3" height="15" rx="3" fill="#CC79A7"/>
+<text x="432.3" y="634" font-size="10.5" fill="#374151">1.12 x</text>
+<rect x="148" y="641" width="259.6" height="15" rx="3" fill="#56B4E9"/>
+<text x="413.6" y="653" font-size="10.5" fill="#374151">1.04 x</text>
+<text x="28" y="714" font-size="10.5" fill="#6b7280">Warning: Blood --release targets x86-64-v3 (AVX2) while Rust and Odin default to generic x86-64 (SSE2).</text>
+</svg>

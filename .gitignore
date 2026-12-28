@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+benchmarks/rust/target/
+benchmarks/blood/.blood/
+benchmarks/blood/build/
+benchmarks/blood/out/
+*.o
+*.ll
+*.profdata
+*.profraw
+
+# Generated benchmark input data (recreate with scripts/gen_data.py)
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+*.swp

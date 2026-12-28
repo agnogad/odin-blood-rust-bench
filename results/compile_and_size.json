@@ -1,0 +1,359 @@
+{
+  "compile_ms": {
+    "nbody": {
+      "rust": {
+        "runs_ms": [
+          206.422197,
+          206.185636,
+          205.670669
+        ],
+        "median_ms": 206.185636
+      },
+      "blood": {
+        "runs_ms": [
+          776.13474,
+          754.685575
+        ],
+        "median_ms": 765.4101575
+      },
+      "odin": {
+        "runs_ms": [
+          2838.924735,
+          2826.27958,
+          2850.777786
+        ],
+        "median_ms": 2838.924735
+      },
+      "blood_cached_ms": 5.543946
+    },
+    "sieve": {
+      "rust": {
+        "runs_ms": [
+          161.905395,
+          154.885229,
+          157.853077
+        ],
+        "median_ms": 157.853077
+      },
+      "blood": {
+        "runs_ms": [
+          718.629152,
+          724.824206
+        ],
+        "median_ms": 721.726679
+      },
+      "odin": {
+        "runs_ms": [
+          2736.663798,
+          2810.642784,
+          2792.890182
+        ],
+        "median_ms": 2792.890182
+      },
+      "blood_cached_ms": 6.773658
+    },
+    "matmul": {
+      "rust": {
+        "runs_ms": [
+          188.336861,
+          189.019322,
+          183.05383
+        ],
+        "median_ms": 188.336861
+      },
+      "blood": {
+        "runs_ms": [
+          749.174972,
+          1000.775742
+        ],
+        "median_ms": 874.975357
+      },
+      "odin": {
+        "runs_ms": [
+          2717.919806,
+          2811.915398,
+          2831.827001
+        ],
+        "median_ms": 2811.915398
+      },
+      "blood_cached_ms": 5.854186
+    },
+    "radix_sort": {
+      "rust": {
+        "runs_ms": [
+          185.51552,
+          185.413848,
+          189.440124
+        ],
+        "median_ms": 185.51552
+      },
+      "blood": {
+        "runs_ms": [
+          1319.47471,
+          1155.880719
+        ],
+        "median_ms": 1237.6777145
+      },
+      "odin": {
+        "runs_ms": [
+          2729.769342,
+          2802.79257,
+          2831.620894
+        ],
+        "median_ms": 2802.79257
+      },
+      "blood_cached_ms": 7.917909
+    },
+    "binary_trees": {
+      "rust": {
+        "runs_ms": [
+          166.391666,
+          174.180207,
+          172.850877
+        ],
+        "median_ms": 172.850877
+      },
+      "blood": {
+        "runs_ms": [
+          929.811355,
+          989.305975
+        ],
+        "median_ms": 959.558665
+      },
+      "odin": {
+        "runs_ms": [
+          2758.561959,
+          2731.997223,
+          2823.569044
+        ],
+        "median_ms": 2758.561959
+      },
+      "blood_cached_ms": 7.21818
+    },
+    "hashmap_bench": {
+      "rust": {
+        "runs_ms": [
+          268.668474,
+          279.298945,
+          276.464563
+        ],
+        "median_ms": 276.464563
+      },
+      "blood": {
+        "runs_ms": [
+          1836.410747,
+          1863.173893
+        ],
+        "median_ms": 1849.79232
+      },
+      "odin": {
+        "runs_ms": [
+          2947.869725,
+          2826.641095,
+          2924.772217
+        ],
+        "median_ms": 2924.772217
+      },
+      "blood_cached_ms": 7.143078
+    },
+    "hashmap_secure": {
+      "rust": {
+        "runs_ms": [
+          343.876964,
+          356.043277,
+          356.087747
+        ],
+        "median_ms": 356.043277
+      },
+      "blood": {
+        "runs_ms": [
+          1145.443735,
+          1019.049857
+        ],
+        "median_ms": 1082.246796
+      },
+      "blood_cached_ms": 5.619761
+    },
+    "csv_scan": {
+      "rust": {
+        "runs_ms": [
+          190.341911,
+          180.672161,
+          182.638947
+        ],
+        "median_ms": 182.638947
+      },
+      "blood": {
+        "runs_ms": [
+          2132.194855,
+          1563.131036
+        ],
+        "median_ms": 1847.6629455000002
+      },
+      "odin": {
+        "runs_ms": [
+          2875.401632,
+          2855.092978,
+          2923.002817
+        ],
+        "median_ms": 2875.401632
+      },
+      "blood_cached_ms": 7.516598
+    },
+    "par_mandelbrot": {
+      "rust": {
+        "runs_ms": [
+          355.816835,
+          358.645273,
+          354.046166
+        ],
+        "median_ms": 355.816835
+      },
+      "blood": {
+        "runs_ms": [
+          3252.452857,
+          3235.696675
+        ],
+        "median_ms": 3244.074766
+      },
+      "odin": {
+        "runs_ms": [
+          2855.881989,
+          2839.157014,
+          2897.732539
+        ],
+        "median_ms": 2855.881989
+      },
+      "blood_cached_ms": 5.713422
+    }
+  },
+  "binary_sizes": {
+    "nbody": {
+      "rust": {
+        "raw_bytes": 572432,
+        "stripped_bytes": 388952
+      },
+      "blood": {
+        "raw_bytes": 211184,
+        "stripped_bytes": 211184
+      },
+      "odin": {
+        "raw_bytes": 288608,
+        "stripped_bytes": 268392
+      }
+    },
+    "sieve": {
+      "rust": {
+        "raw_bytes": 537688,
+        "stripped_bytes": 359264
+      },
+      "blood": {
+        "raw_bytes": 198896,
+        "stripped_bytes": 198896
+      },
+      "odin": {
+        "raw_bytes": 288608,
+        "stripped_bytes": 268392
+      }
+    },
+    "matmul": {
+      "rust": {
+        "raw_bytes": 568440,
+        "stripped_bytes": 385000
+      },
+      "blood": {
+        "raw_bytes": 207088,
+        "stripped_bytes": 207088
+      },
+      "odin": {
+        "raw_bytes": 288608,
+        "stripped_bytes": 268392
+      }
+    },
+    "radix_sort": {
+      "rust": {
+        "raw_bytes": 538840,
+        "stripped_bytes": 360304
+      },
+      "blood": {
+        "raw_bytes": 202992,
+        "stripped_bytes": 202992
+      },
+      "odin": {
+        "raw_bytes": 288616,
+        "stripped_bytes": 268392
+      }
+    },
+    "binary_trees": {
+      "rust": {
+        "raw_bytes": 539312,
+        "stripped_bytes": 360216
+      },
+      "blood": {
+        "raw_bytes": 198896,
+        "stripped_bytes": 198896
+      },
+      "odin": {
+        "raw_bytes": 288744,
+        "stripped_bytes": 268392
+      }
+    },
+    "hashmap_bench": {
+      "rust": {
+        "raw_bytes": 542584,
+        "stripped_bytes": 362624
+      },
+      "blood": {
+        "raw_bytes": 153840,
+        "stripped_bytes": 153840
+      },
+      "odin": {
+        "raw_bytes": 292880,
+        "stripped_bytes": 272488
+      }
+    },
+    "hashmap_secure": {
+      "rust": {
+        "raw_bytes": 554712,
+        "stripped_bytes": 370776
+      },
+      "blood": {
+        "raw_bytes": 223472,
+        "stripped_bytes": 223472
+      }
+    },
+    "csv_scan": {
+      "rust": {
+        "raw_bytes": 546040,
+        "stripped_bytes": 364920
+      },
+      "blood": {
+        "raw_bytes": 153920,
+        "stripped_bytes": 153920
+      },
+      "odin": {
+        "raw_bytes": 305936,
+        "stripped_bytes": 285160
+      }
+    },
+    "par_mandelbrot": {
+      "rust": {
+        "raw_bytes": 595256,
+        "stripped_bytes": 394256
+      },
+      "blood": {
+        "raw_bytes": 440640,
+        "stripped_bytes": 440640
+      },
+      "odin": {
+        "raw_bytes": 303640,
+        "stripped_bytes": 281576
+      }
+    }
+  },
+  "notes": {
+    "rust": "Cold single-file `rustc -C opt-level=3` with RUSTC_WRAPPER='' (no Cargo overhead, no external crates).",
+    "blood": "True cold `blood build --release` in a fresh temp workspace with BLOOD_OBJ_CACHE=0 (still uses Blood's precompiled std-store). Prior warm-store `blood_cached_ms` (~5-8 ms) also recorded.",
+    "odin": "Cold `odin build -o:speed` (compiles used core:* packages from source each build)."
+  }
+}

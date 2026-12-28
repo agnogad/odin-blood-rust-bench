@@ -1,0 +1,40 @@
+namespace obrb.matmul
+
+pub fn main() {
+    provide { std.sys.Host } {
+        let n = obrb.common.arg_u64(0u64, 1024u64)
+        let start = std.perf.now_ns()
+        let total = n * n
+        let a = std.Vec.filled<f64>(total, 0.0)
+        let b = std.Vec.filled<f64>(total, 0.0)
+        let c = std.Vec.filled<f64>(total, 0.0)
+
+        for i in 0u64..n {
+            let row = i * n
+            for j in 0u64..n {
+                a[row + j] = ((i * 131u64 + j * 17u64) % 1000u64).to_f64() * 0.001
+                b[row + j] = ((i * 37u64 + j * 97u64) % 1000u64).to_f64() * 0.001
+            }
+        }
+
+        for i in 0u64..n {
+            let row_i = i * n
+            for k in 0u64..n {
+                let r = a[row_i + k]
+                let row_k = k * n
+                for j in 0u64..n {
+                    c[row_i + j] = c[row_i + j] + r * b[row_k + j]
+                }
+            }
+        }
+
+        let trace = 0.0
+        for i in 0u64..n {
+            trace = trace + c[i * n + i]
+        }
+        let checksum = trace + c[0u64] + c[total - 1u64]
+        let elapsed = std.perf.now_ns() - start
+        let cs = obrb.common.fmt_f64_fixed(checksum, 6u64)
+        obrb.common.println_out("BENCH=matmul LANG=blood CHECKSUM=${cs} INTERNAL_NS=${elapsed}")
+    }
+}

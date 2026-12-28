@@ -1,0 +1,7 @@
+Package {
+    name: "radix_sort"
+    entry: "obrb.radix_sort.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

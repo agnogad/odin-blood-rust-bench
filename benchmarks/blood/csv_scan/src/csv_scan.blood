@@ -1,0 +1,104 @@
+namespace obrb.csv_scan
+
+@inline
+fn parse_u64_at(data: [u8], pos: u64) -> (u64, u64) {
+    let val = 0u64
+    let p = pos
+    let len = data.len()
+    while p < len {
+        let b = data[p]
+        if b >= 48u8 && b <= 57u8 {
+            val = val * 10u64 + (b - 48u8).to_u64()
+            p = p + 1u64
+        } else {
+            break
+        }
+    }
+    (val, p)
+}
+
+@overflow(wrap)
+fn scan_bytes(data: [u8]) -> (u64, u64, u64, u64) {
+    let pos = 0u64
+    let len = data.len()
+
+    // Skip header line
+    while pos < len && data[pos] != 10u8 {
+        pos = pos + 1u64
+    }
+    if pos < len {
+        pos = pos + 1u64
+    }
+
+    let rows = 0u64
+    let sum_revenue = 0u64
+    let max_score = 0u64
+    let cat_counts = std.Vec.filled<u64>(8u64, 0u64)
+
+    while pos < len {
+        let c = data[pos]
+        if c == 10u8 || c == 13u8 {
+            pos = pos + 1u64
+            continue
+        }
+        let (_, p1) = parse_u64_at(data, pos)
+        pos = if p1 < len && data[p1] == 44u8 { p1 + 1u64 } else { p1 }
+        let (cat, p2) = parse_u64_at(data, pos)
+        pos = if p2 < len && data[p2] == 44u8 { p2 + 1u64 } else { p2 }
+        let (price, p3) = parse_u64_at(data, pos)
+        pos = if p3 < len && data[p3] == 44u8 { p3 + 1u64 } else { p3 }
+        let (qty, p4) = parse_u64_at(data, pos)
+        pos = if p4 < len && data[p4] == 44u8 { p4 + 1u64 } else { p4 }
+        let (score, p5) = parse_u64_at(data, pos)
+        pos = if p5 < len && data[p5] == 44u8 { p5 + 1u64 } else { p5 }
+        let (flag, p6) = parse_u64_at(data, pos)
+        pos = p6
+        while pos < len && data[pos] != 10u8 {
+            pos = pos + 1u64
+        }
+        if pos < len {
+            pos = pos + 1u64
+        }
+
+        rows = rows + 1u64
+        if flag == 1u64 {
+            sum_revenue = sum_revenue + price * qty
+        }
+        if score > max_score {
+            max_score = score
+        }
+        let ci = cat & 7u64
+        cat_counts[ci] = cat_counts[ci] + 1u64
+    }
+
+    let cat_hash = 0u64
+    for i in 0u64..8u64 {
+        cat_hash = cat_hash ^ (cat_counts[i] * (i + 1u64))
+    }
+    (rows, sum_revenue, max_score, cat_hash)
+}
+
+pub fn main() {
+    provide { std.sys.Host } {
+        let path = obrb.common.arg_str(0u64, "data/records.csv")
+        let io_start = std.perf.now_ns()
+        let data = try {
+            std.sys.Fs.read(path)?
+        } catch {
+            std.sys.IoError { .. } => {
+                std.sys.Stdio.eprintln("error reading ${path}")
+                Vec.new<u8>()
+            }
+        }
+        let io_ns = std.perf.now_ns() - io_start
+        if data.is_empty() {
+            return
+        }
+
+        let parse_start = std.perf.now_ns()
+        let (rows, sum_revenue, max_score, cat_hash) = scan_bytes(data.view_of())
+        let parse_ns = std.perf.now_ns() - parse_start
+        let total_ns = io_ns + parse_ns
+        obrb.common.println_out("BENCH=csv_scan LANG=blood CHECKSUM=${rows}:${sum_revenue}:${max_score}:${cat_hash} INTERNAL_NS=${total_ns} IO_NS=${io_ns} PARSE_NS=${parse_ns}")
+    }
+}

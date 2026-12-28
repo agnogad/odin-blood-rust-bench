@@ -1,0 +1,7 @@
+Package {
+    name: "sieve"
+    entry: "obrb.sieve.main"
+    deps: [
+        Dep { name: "common", source: .Path { path: "../common" } }
+    ]
+}

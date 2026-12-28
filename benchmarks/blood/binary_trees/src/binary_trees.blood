@@ -1,0 +1,57 @@
+namespace obrb.binary_trees
+
+enum Tree {
+    Empty,
+    Node { left: Tree, right: Tree },
+}
+
+fn bottom_up_tree(depth: u64) -> Tree {
+    if depth == 0u64 {
+        Tree.Node { left: Tree.Empty, right: Tree.Empty }
+    } else {
+        Tree.Node {
+            left: bottom_up_tree(depth - 1u64),
+            right: bottom_up_tree(depth - 1u64),
+        }
+    }
+}
+
+fn item_check(tree: Tree) -> u64 {
+    match tree {
+        Tree.Empty => 0u64,
+        Tree.Node { left, right } => 1u64 + item_check(left) + item_check(right),
+    }
+}
+
+pub fn main() {
+    provide { std.sys.Host } {
+        let raw_depth = obrb.common.arg_u64(0u64, 18u64)
+        let min_depth = 4u64
+        let max_depth = if raw_depth < min_depth + 2u64 { min_depth + 2u64 } else { raw_depth }
+
+        let start = std.perf.now_ns()
+        let stretch_depth = max_depth + 1u64
+        let stretch_tree = bottom_up_tree(stretch_depth)
+        let stretch_check = item_check(stretch_tree)
+
+        let long_lived = bottom_up_tree(max_depth)
+
+        let total_check = stretch_check
+        let depth = min_depth
+        while depth <= max_depth {
+            let iterations = 1u64 << (max_depth - depth + min_depth)
+            let check = 0u64
+            for _ in 0u64..iterations {
+                let t = bottom_up_tree(depth)
+                check = check + item_check(t)
+            }
+            total_check = total_check + check
+            depth = depth + 2u64
+        }
+
+        let long_check = item_check(long_lived)
+        total_check = total_check + long_check
+        let elapsed = std.perf.now_ns() - start
+        obrb.common.println_out("BENCH=binary_trees LANG=blood CHECKSUM=${total_check} INTERNAL_NS=${elapsed}")
+    }
+}

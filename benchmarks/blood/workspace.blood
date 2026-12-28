@@ -1,0 +1,14 @@
+Workspace {
+    members: [
+        "common",
+        "nbody",
+        "sieve",
+        "matmul",
+        "radix_sort",
+        "binary_trees",
+        "hashmap_bench",
+        "hashmap_secure",
+        "csv_scan",
+        "par_mandelbrot",
+    ]
+}

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="878" viewBox="0 0 920 878" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect width="920" height="878" fill="#ffffff" rx="8"/>
+<rect x="0.5" y="0.5" width="919" height="877" fill="none" stroke="#e5e7eb" rx="8"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#111827">Relative Execution Time — Tuned Native / Opt3+LTO Profiles (lower is faster)</text>
+<text x="28" y="54" font-size="12" fill="#6b7280">Median internal kernel time normalized per benchmark (1.00x = fastest among the 4 shown profiles)</text>
+<rect x="28" y="64" width="12" height="12" rx="2" fill="#B84700"/>
+<text x="45" y="74" font-size="11.5" fill="#374151">Rust (native)</text>
+<rect x="140" y="64" width="12" height="12" rx="2" fill="#D55E00"/>
+<text x="157" y="74" font-size="11.5" fill="#374151">Rust (checked, native)</text>
+<rect x="311" y="64" width="12" height="12" rx="2" fill="#9B2C6F"/>
+<text x="328" y="74" font-size="11.5" fill="#374151">Blood (opt3 + thin LTO)</text>
+<rect x="488" y="64" width="12" height="12" rx="2" fill="#0072B2"/>
+<text x="505" y="74" font-size="11.5" fill="#374151">Odin (native)</text>
+<line x1="148.0" y1="88" x2="148.0" y2="808" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="148.0" y="824" font-size="10.5" fill="#6b7280" text-anchor="middle">0.0</text>
+<line x1="284.0" y1="88" x2="284.0" y2="808" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="284.0" y="824" font-size="10.5" fill="#6b7280" text-anchor="middle">0.5</text>
+<line x1="420.0" y1="88" x2="420.0" y2="808" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="420.0" y="824" font-size="10.5" fill="#6b7280" text-anchor="middle">1.1</text>
+<line x1="556.0" y1="88" x2="556.0" y2="808" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="556.0" y="824" font-size="10.5" fill="#6b7280" text-anchor="middle">1.6</text>
+<line x1="692.0" y1="88" x2="692.0" y2="808" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="692.0" y="824" font-size="10.5" fill="#6b7280" text-anchor="middle">2.1</text>
+<line x1="828.0" y1="88" x2="828.0" y2="808" stroke="#e5e7eb" stroke-dasharray="3,3"/>
+<text x="828.0" y="824" font-size="10.5" fill="#6b7280" text-anchor="middle">2.6</text>
+<text x="488.0" y="842" font-size="11" fill="#4b5563" text-anchor="middle">x</text>
+<text x="136" y="132.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">nbody</text>
+<rect x="148" y="92" width="259.3" height="15" rx="3" fill="#B84700"/>
+<text x="413.3" y="104" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="111" width="259.3" height="15" rx="3" fill="#D55E00"/>
+<text x="413.3" y="123" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="130" width="258.8" height="15" rx="3" fill="#9B2C6F"/>
+<text x="412.8" y="142" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="149" width="262.3" height="15" rx="3" fill="#0072B2"/>
+<text x="416.3" y="161" font-size="10.5" fill="#374151">1.01 x</text>
+<text x="136" y="224.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">sieve</text>
+<rect x="148" y="184" width="282.8" height="15" rx="3" fill="#B84700"/>
+<text x="436.8" y="196" font-size="10.5" fill="#374151">1.09 x</text>
+<rect x="148" y="203" width="302.9" height="15" rx="3" fill="#D55E00"/>
+<text x="456.9" y="215" font-size="10.5" fill="#374151">1.17 x</text>
+<rect x="148" y="222" width="258.8" height="15" rx="3" fill="#9B2C6F"/>
+<text x="412.8" y="234" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="241" width="313.9" height="15" rx="3" fill="#0072B2"/>
+<text x="467.9" y="253" font-size="10.5" fill="#374151">1.21 x</text>
+<text x="136" y="316.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">matmul</text>
+<rect x="148" y="276" width="261.6" height="15" rx="3" fill="#B84700"/>
+<text x="415.6" y="288" font-size="10.5" fill="#374151">1.01 x</text>
+<rect x="148" y="295" width="270.6" height="15" rx="3" fill="#D55E00"/>
+<text x="424.6" y="307" font-size="10.5" fill="#374151">1.05 x</text>
+<rect x="148" y="314" width="258.8" height="15" rx="3" fill="#9B2C6F"/>
+<text x="412.8" y="326" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="333" width="273.5" height="15" rx="3" fill="#0072B2"/>
+<text x="427.5" y="345" font-size="10.5" fill="#374151">1.06 x</text>
+<text x="136" y="408.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">radix_sort</text>
+<rect x="148" y="368" width="258.8" height="15" rx="3" fill="#B84700"/>
+<text x="412.8" y="380" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="387" width="287.2" height="15" rx="3" fill="#D55E00"/>
+<text x="441.2" y="399" font-size="10.5" fill="#374151">1.11 x</text>
+<rect x="148" y="406" width="287.9" height="15" rx="3" fill="#9B2C6F"/>
+<text x="441.9" y="418" font-size="10.5" fill="#374151">1.11 x</text>
+<rect x="148" y="425" width="260.9" height="15" rx="3" fill="#0072B2"/>
+<text x="414.9" y="437" font-size="10.5" fill="#374151">1.01 x</text>
+<text x="136" y="500.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">binary_trees</text>
+<rect x="148" y="460" width="295.3" height="15" rx="3" fill="#B84700"/>
+<text x="449.3" y="472" font-size="10.5" fill="#374151">1.14 x</text>
+<rect x="148" y="479" width="293.4" height="15" rx="3" fill="#D55E00"/>
+<text x="447.4" y="491" font-size="10.5" fill="#374151">1.13 x</text>
+<rect x="148" y="498" width="258.8" height="15" rx="3" fill="#9B2C6F"/>
+<text x="412.8" y="510" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="517" width="324.3" height="15" rx="3" fill="#0072B2"/>
+<text x="478.3" y="529" font-size="10.5" fill="#374151">1.25 x</text>
+<text x="136" y="592.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_fast</text>
+<rect x="148" y="552" width="262.5" height="15" rx="3" fill="#B84700"/>
+<text x="416.5" y="564" font-size="10.5" fill="#374151">1.01 x</text>
+<rect x="148" y="571" width="258.8" height="15" rx="3" fill="#D55E00"/>
+<text x="412.8" y="583" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="590" width="445.5" height="15" rx="3" fill="#9B2C6F"/>
+<text x="599.5" y="602" font-size="10.5" fill="#374151">1.72 x</text>
+<rect x="148" y="609" width="680.0" height="15" rx="3" fill="#0072B2"/>
+<text x="834.0" y="621" font-size="10.5" fill="#374151">2.63 x</text>
+<text x="136" y="684.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">hashmap_sip</text>
+<rect x="148" y="644" width="258.8" height="15" rx="3" fill="#B84700"/>
+<text x="412.8" y="656" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="663" width="266.6" height="15" rx="3" fill="#D55E00"/>
+<text x="420.6" y="675" font-size="10.5" fill="#374151">1.03 x</text>
+<rect x="148" y="682" width="317.5" height="15" rx="3" fill="#9B2C6F"/>
+<text x="471.5" y="694" font-size="10.5" fill="#374151">1.23 x</text>
+<text x="154" y="713" font-size="10" fill="#9ca3af">N/A</text>
+<text x="136" y="776.0" font-size="12.5" font-weight="600" fill="#111827" text-anchor="end">csv_scan</text>
+<rect x="148" y="736" width="258.8" height="15" rx="3" fill="#B84700"/>
+<text x="412.8" y="748" font-size="10.5" fill="#374151">1.00 x</text>
+<rect x="148" y="755" width="328.6" height="15" rx="3" fill="#D55E00"/>
+<text x="482.6" y="767" font-size="10.5" fill="#374151">1.27 x</text>
+<rect x="148" y="774" width="305.6" height="15" rx="3" fill="#9B2C6F"/>
+<text x="459.6" y="786" font-size="10.5" fill="#374151">1.18 x</text>
+<rect x="148" y="793" width="290.4" height="15" rx="3" fill="#0072B2"/>
+<text x="444.4" y="805" font-size="10.5" fill="#374151">1.12 x</text>
+<text x="28" y="866" font-size="10.5" fill="#6b7280">hashmap_sip compares DoS-resistant SipHash maps (Odin stdlib has no SipHash map). Blood keeps overflow checks ON.</text>
+</svg>

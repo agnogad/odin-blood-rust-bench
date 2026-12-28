@@ -1,0 +1,74 @@
+namespace obrb.radix_sort
+
+@overflow(wrap)
+fn radix_hash(src: Vec<u64>, n: u64) -> (u64, u64) {
+    let sorted_ok = 1u64
+    for i in 1u64..n {
+        if src[i] < src[i - 1u64] {
+            sorted_ok = 0u64
+        }
+    }
+    let hash = 14695981039346656037u64
+    let i = 0u64
+    while i < n {
+        hash = (hash ^ src[i]) * 1099511628211u64
+        i = i + 1024u64
+    }
+    if n > 0u64 {
+        hash = (hash ^ src[n - 1u64]) * 1099511628211u64
+    }
+    (sorted_ok, hash)
+}
+
+@overflow(wrap)
+fn radix_pass(src: Vec<u64>, mut dst: Vec<u64>, n: u64, shift: u64) {
+    let counts = std.Vec.filled<u64>(256u64, 0u64)
+    for i in 0u64..n {
+        let bucket = (src[i] >> shift) & 255u64
+        counts[bucket] = counts[bucket] + 1u64
+    }
+    let offset = 0u64
+    for b in 0u64..256u64 {
+        let tmp = counts[b]
+        counts[b] = offset
+        offset = offset + tmp
+    }
+    for i in 0u64..n {
+        let v = src[i]
+        let bucket = (v >> shift) & 255u64
+        let pos = counts[bucket]
+        dst[pos] = v
+        counts[bucket] = pos + 1u64
+    }
+}
+
+pub fn main() {
+    provide { std.sys.Host } {
+        let n = obrb.common.arg_u64(0u64, 8000000u64)
+        let start = std.perf.now_ns()
+        let state = 0x123456789abcdef0u64
+        let src = std.Vec.filled<u64>(n, 0u64)
+        let dst = std.Vec.filled<u64>(n, 0u64)
+        for i in 0u64..n {
+            let (ns, v) = obrb.common.splitmix64_next(state)
+            state = ns
+            src[i] = v
+        }
+
+        let pass = 0u64
+        while pass < 8u64 {
+            let shift = pass * 8u64
+            if (pass & 1u64) == 0u64 {
+                radix_pass(src, mut dst, n, shift)
+            } else {
+                radix_pass(dst, mut src, n, shift)
+            }
+            pass = pass + 1u64
+        }
+
+        // 8 passes ends with result back in src.
+        let (sorted_ok, hash) = radix_hash(src, n)
+        let elapsed = std.perf.now_ns() - start
+        obrb.common.println_out("BENCH=radix_sort LANG=blood CHECKSUM=${sorted_ok}:${hash} INTERNAL_NS=${elapsed}")
+    }
+}

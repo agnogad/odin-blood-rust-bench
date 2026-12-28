@@ -1,0 +1,77 @@
+namespace obrb.common
+
+pub fn println_out(s: str) needs { std.sys.Stdio } {
+    let b = std.bytes.Bytes.with_capacity(s.len() + 1u64)
+    b.push_str(s)
+    b.push_byte(10u8)
+    try {
+        std.sys.Stdio.write_out(b.view_of())?
+    } catch {
+        std.sys.IoError { .. } => ()
+    }
+}
+
+pub fn arg_u64(idx: u64, fallback: u64) -> u64 needs { std.sys.Env } {
+    let o = std.sys.Env.arg(idx)
+    if o is .Some(s) {
+        try {
+            std.num.parse_u64(s)?
+        } catch {
+            _ => fallback
+        }
+    } else {
+        fallback
+    }
+}
+
+pub fn arg_str(idx: u64, fallback: str) -> str needs { std.sys.Env } {
+    let o = std.sys.Env.arg(idx)
+    if o is .Some(s) {
+        s
+    } else {
+        fallback
+    }
+}
+
+pub fn fmt_f64_fixed(val: f64, decimals: u64) -> str {
+    let neg = val < 0.0
+    let a = if neg { 0.0 - val } else { val }
+    let scale = 1u64
+    let i = 0u64
+    while i < decimals {
+        scale = scale * 10u64
+        i = i + 1u64
+    }
+    let scaled = std.f64.round_ties_even(a * scale.to_f64()).to_u64()
+    let int_part = scaled / scale
+    let frac_part = scaled % scale
+    let frac_s = std.text.show<u64>(frac_part)
+    let out = std.bytes.Bytes.with_capacity(32u64)
+    if neg {
+        out.push_byte(45u8)
+    }
+    out.push_u64(int_part)
+    out.push_byte(46u8)
+    let pad = decimals - frac_s.len()
+    let p = 0u64
+    while p < pad {
+        out.push_byte(48u8)
+        p = p + 1u64
+    }
+    out.push_str(frac_s)
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => "0.0"
+    }
+}
+
+@overflow(wrap)
+pub fn splitmix64_next(s: u64) -> (u64, u64) {
+    let next_s = s + 0x9e3779b97f4a7c15u64
+    let z = next_s
+    z = (z ^ (z >> 30u64)) * 0xbf58476d1ce4e5b9u64
+    z = (z ^ (z >> 27u64)) * 0x94d049bb133111ebu64
+    let out = z ^ (z >> 31u64)
+    (next_s, out)
+}

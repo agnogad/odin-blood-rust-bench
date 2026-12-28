@@ -1,0 +1,141 @@
+namespace obrb.nbody
+
+@derive(Copy)
+struct Body {
+    x: f64,
+    y: f64,
+    z: f64,
+    vx: f64,
+    vy: f64,
+    vz: f64,
+    mass: f64,
+}
+
+fn solar_mass() -> f64 {
+    4.0 * std.f64.PI * std.f64.PI
+}
+
+fn initial_bodies() -> Vec<Body> {
+    let sm = solar_mass()
+    let dpy = 365.24
+    let v = Vec.with_capacity<Body>(5u64)
+    v.push(Body {
+        x: 0.0, y: 0.0, z: 0.0,
+        vx: 0.0, vy: 0.0, vz: 0.0,
+        mass: sm,
+    })
+    v.push(Body {
+        x: 4.84143144246472090,
+        y: -1.16032004402742839,
+        z: -0.10362204447112311,
+        vx: 1.66007664274403694e-3 * dpy,
+        vy: 7.69901118419740425e-3 * dpy,
+        vz: -6.90460016972063023e-5 * dpy,
+        mass: 9.54791938424326609e-4 * sm,
+    })
+    v.push(Body {
+        x: 8.34336671824457987,
+        y: 4.12479856412430479,
+        z: -4.03523417114321381e-1,
+        vx: -2.76742510726862411e-3 * dpy,
+        vy: 4.99852801234917238e-3 * dpy,
+        vz: 2.30417297573763929e-5 * dpy,
+        mass: 2.85885980666130812e-4 * sm,
+    })
+    v.push(Body {
+        x: 12.8943695621391310,
+        y: -15.1111514016986312,
+        z: -0.223307578892655734,
+        vx: 2.96460137564761618e-3 * dpy,
+        vy: 2.37847173959480950e-3 * dpy,
+        vz: -2.96589568540237556e-5 * dpy,
+        mass: 4.36624404335156298e-5 * sm,
+    })
+    v.push(Body {
+        x: 15.3796971148509165,
+        y: -25.9193146099879641,
+        z: 0.179258772950371181,
+        vx: 2.68067772490389322e-3 * dpy,
+        vy: 1.62824170038242295e-3 * dpy,
+        vz: -9.51592254519715870e-5 * dpy,
+        mass: 5.15138902046611451e-5 * sm,
+    })
+    v
+}
+
+fn offset_momentum(mut bodies: Vec<Body>) {
+    let sm = solar_mass()
+    let px = 0.0
+    let py = 0.0
+    let pz = 0.0
+    for i in 0u64..5u64 {
+        let b = bodies[i]
+        px = px + b.vx * b.mass
+        py = py + b.vy * b.mass
+        pz = pz + b.vz * b.mass
+    }
+    bodies[0u64].vx = (0.0 - px) / sm
+    bodies[0u64].vy = (0.0 - py) / sm
+    bodies[0u64].vz = (0.0 - pz) / sm
+}
+
+fn energy(bodies: Vec<Body>) -> f64 {
+    let e = 0.0
+    for i in 0u64..5u64 {
+        let bi = bodies[i]
+        e = e + 0.5 * bi.mass * (bi.vx * bi.vx + bi.vy * bi.vy + bi.vz * bi.vz)
+        for j in (i + 1u64)..5u64 {
+            let bj = bodies[j]
+            let dx = bi.x - bj.x
+            let dy = bi.y - bj.y
+            let dz = bi.z - bj.z
+            let dist = std.f64.sqrt(dx * dx + dy * dy + dz * dz)
+            e = e - (bi.mass * bj.mass) / dist
+        }
+    }
+    e
+}
+
+fn advance(mut bodies: Vec<Body>, dt: f64) {
+    for i in 0u64..5u64 {
+        for j in (i + 1u64)..5u64 {
+            let dx = bodies[i].x - bodies[j].x
+            let dy = bodies[i].y - bodies[j].y
+            let dz = bodies[i].z - bodies[j].z
+            let dsq = dx * dx + dy * dy + dz * dz
+            let dist = std.f64.sqrt(dsq)
+            let mag = dt / (dsq * dist)
+            let mi = bodies[i].mass * mag
+            let mj = bodies[j].mass * mag
+            bodies[i].vx = bodies[i].vx - dx * mj
+            bodies[i].vy = bodies[i].vy - dy * mj
+            bodies[i].vz = bodies[i].vz - dz * mj
+            bodies[j].vx = bodies[j].vx + dx * mi
+            bodies[j].vy = bodies[j].vy + dy * mi
+            bodies[j].vz = bodies[j].vz + dz * mi
+        }
+    }
+    for i in 0u64..5u64 {
+        bodies[i].x = bodies[i].x + dt * bodies[i].vx
+        bodies[i].y = bodies[i].y + dt * bodies[i].vy
+        bodies[i].z = bodies[i].z + dt * bodies[i].vz
+    }
+}
+
+pub fn main() {
+    provide { std.sys.Host } {
+        let n = obrb.common.arg_u64(0u64, 20000000u64)
+        let start = std.perf.now_ns()
+        let bodies = initial_bodies()
+        offset_momentum(mut bodies)
+        let e0 = energy(bodies)
+        for _ in 0u64..n {
+            advance(mut bodies, 0.01)
+        }
+        let e1 = energy(bodies)
+        let elapsed = std.perf.now_ns() - start
+        let s0 = obrb.common.fmt_f64_fixed(e0, 9u64)
+        let s1 = obrb.common.fmt_f64_fixed(e1, 9u64)
+        obrb.common.println_out("BENCH=nbody LANG=blood CHECKSUM=${s0},${s1} INTERNAL_NS=${elapsed}")
+    }
+}
